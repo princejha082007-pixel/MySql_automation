@@ -39,7 +39,7 @@ SELECT
     MAX(o.order_purchase_timestamp) AS last_purchase,
     DATEDIFF(MAX(o.order_purchase_timestamp), MIN(o.order_purchase_timestamp)) AS customer_lifetime_days
 FROM customers c
-INNER JOIN orders o ON c.customerd_id = o.customer_id
+INNER JOIN orders o ON c.customer_id = o.customer_id
 INNER JOIN order_items oi ON o.order_id = oi.order_id
 WHERE o.order_status = 'delivered'
 GROUP BY c.customer_id, c.customer_unique_id, c.customer_city, c.customer_state;
