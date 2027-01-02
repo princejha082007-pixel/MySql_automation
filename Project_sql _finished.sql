@@ -143,3 +143,33 @@ FROM payments
 GROUP BY payment_type
 ORDER BY total_value DESC;
 
+-- 6 Customer Retention Required
+
+SELECT
+    rfm_segment,
+
+    COUNT(*) AS total_customers,
+
+    ROUND(
+        COUNT(*) * 100.0 /
+        (SELECT COUNT(*) FROM rfm_analysis),
+        2
+    ) AS customer_percentage,
+
+    ROUND(SUM(monetary), 2) AS total_revenue,
+
+    ROUND(
+        SUM(monetary) * 100.0 /
+        (SELECT SUM(monetary) FROM rfm_analysis),
+        2
+    ) AS revenue_percentage,
+
+    ROUND(AVG(monetary), 2) AS avg_customer_spending
+
+FROM rfm_analysis
+
+GROUP BY rfm_segment
+
+ORDER BY total_customers DESC;
+
+
